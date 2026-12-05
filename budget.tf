@@ -61,9 +61,9 @@ resource "aws_budgets_budget" "bedrock" {
 # -----------------------------------------------------------------------------
 output "budget_name" {
   description = "Name of the AWS Budget"
-  sensitive   = true
   value = (
-    var.enable_budget && var.budget_alert_email != ""
+    # Only whether an email is set leaves the sensitive variable, not the email.
+    var.enable_budget && nonsensitive(var.budget_alert_email != "")
     ? aws_budgets_budget.bedrock[0].name
     : null
   )
