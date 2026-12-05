@@ -1,11 +1,10 @@
-# Periodic + per-PR OSV vulnerability scan.
+# The shared merge gate on pull requests, and the OSV vulnerability scan on pull
+# requests, on pushes to main and weekly.
 #
-# Inherits the centralized reusable workflow from JacobPEvans/.github.
-# Config: JacobPEvans/.github/osv-scanner.toml (org default) or local
+# Both inherit reusable workflows from JacobPEvans/.github. OSV config:
+# JacobPEvans/.github/osv-scanner.toml (org default) or a local
 # osv-scanner.toml in this repo (takes precedence).
-#
-# Make this a required check via branch protection on `main` after merge.
-name: OSV Scan
+name: CI Gate
 
 on:
   pull_request:
@@ -24,8 +23,6 @@ permissions:
 
 jobs:
   scan:
-    # SHA pin → JacobPEvans/.github main as of 2026-05-20.
-    # Bump intentionally when the upstream workflow changes.
     uses: JacobPEvans/.github/.github/workflows/_osv-scan.yml@v1
     with:
       runner_label: ubuntu-latest
