@@ -13,8 +13,9 @@ mock_provider "aws" {
   }
   mock_data "aws_region" {
     defaults = {
-      id   = "us-east-2"
-      name = "us-east-2"
+      id     = "us-east-2"
+      name   = "us-east-2"
+      region = "us-east-2"
     }
   }
   mock_data "aws_iam_policy_document" {
