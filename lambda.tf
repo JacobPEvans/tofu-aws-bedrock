@@ -110,9 +110,9 @@ resource "aws_lambda_function" "agent_proxy" {
 
   environment {
     variables = {
-      AGENT_ID         = module.bedrock_agent.bedrock_agent[0].agent_id
-      AGENT_ALIAS_ID   = "TSTALIASID"
-      MAX_INPUT_CHARS  = tostring(var.lambda_max_input_chars)
+      AGENT_ID        = module.bedrock_agent.bedrock_agent[0].agent_id
+      AGENT_ALIAS_ID  = "TSTALIASID"
+      MAX_INPUT_CHARS = tostring(var.lambda_max_input_chars)
     }
   }
 
