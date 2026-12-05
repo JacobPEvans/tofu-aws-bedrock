@@ -75,7 +75,6 @@ for event in response["completion"]:
 
 | Variable           | Default                     | Description          |
 |--------------------|-----------------------------|----------------------|
-| `aws_region`       | `us-east-2`                 | AWS region           |
 | `agent_name`       | `text-summarizer`           | Bedrock agent name   |
 | `foundation_model` | `us.amazon.nova-micro-v1:0` | Model inference ID   |
 | `idle_session_ttl` | `600`                       | Session timeout (s)  |
