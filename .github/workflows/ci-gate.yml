@@ -1,0 +1,39 @@
+# The shared merge gate on pull requests, and the OSV vulnerability scan on pull
+# requests, on pushes to main and weekly.
+#
+# Both inherit reusable workflows from JacobPEvans/.github. OSV config:
+# JacobPEvans/.github/osv-scanner.toml (org default) or a local
+# osv-scanner.toml in this repo (takes precedence).
+name: CI Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 11 * * 1'  # Weekly Monday 11:17 UTC (off-peak minute)
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    uses: JacobPEvans/.github/.github/workflows/_osv-scan.yml@v1
+    with:
+      runner_label: ubuntu-latest
+
+  gate:
+    needs: [scan]
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      profile: tofu

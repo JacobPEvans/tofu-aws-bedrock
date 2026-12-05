@@ -27,10 +27,6 @@ remote_state {
   }
 }
 
-inputs = {
-  aws_region = local.aws_region
-}
-
 generate "provider" {
   path      = "provider_override.tf"
   if_exists = "overwrite"
