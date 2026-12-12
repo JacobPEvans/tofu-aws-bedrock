@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.16](https://github.com/JacobPEvans/tofu-aws-bedrock/compare/v1.1.15...v1.1.16) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** run the merge gate on every result ([#126](https://github.com/JacobPEvans/tofu-aws-bedrock/issues/126)) ([a43a7e6](https://github.com/JacobPEvans/tofu-aws-bedrock/commit/a43a7e6c7dc11158ef77f2f14d653bb0bd903835))
+
 ## [1.1.15](https://github.com/JacobPEvans/terraform-aws-bedrock/compare/v1.1.14...v1.1.15) (2026-05-28)
 
 
