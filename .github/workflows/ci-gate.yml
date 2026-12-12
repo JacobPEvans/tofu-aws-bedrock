@@ -29,7 +29,8 @@ jobs:
 
   gate:
     needs: [scan]
-    if: github.event_name == 'pull_request'
+    # Always runs so a failed or cancelled job fails `gate / Merge Gate` instead of skipping it.
+    if: ${{ github.event_name == 'pull_request' && !cancelled() }}
     permissions:
       contents: read
       pull-requests: read
@@ -37,3 +38,4 @@ jobs:
     uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
     with:
       profile: tofu
+      caller_jobs: ${{ toJSON(needs) }}
