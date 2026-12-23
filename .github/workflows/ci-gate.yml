@@ -38,4 +38,5 @@ jobs:
     uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
     with:
       profile: tofu
+      tofu_test: true
       caller_jobs: ${{ toJSON(needs) }}
