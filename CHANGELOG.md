@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/JacobPEvans/tofu-aws-bedrock/compare/v1.1.16...v1.2.0) (2026-12-23)
+
+
+### Features
+
+* **ci:** run the OpenTofu tests with the shared workflow ([#130](https://github.com/JacobPEvans/tofu-aws-bedrock/issues/130)) ([83dc238](https://github.com/JacobPEvans/tofu-aws-bedrock/commit/83dc238a6b8e34fb188d1463096b90b7d383758a))
+
 ## [1.1.16](https://github.com/JacobPEvans/tofu-aws-bedrock/compare/v1.1.15...v1.1.16) (2026-12-12)
 
 
